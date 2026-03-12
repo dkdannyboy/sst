@@ -3,7 +3,9 @@ import Foundation
 // MARK: - Transcription Result
 
 struct TranscriptionResult: Sendable {
-    let text: String
+    let rawText: String
+    let normalizedText: String
+    let appliedRules: [NormalizationRule]
     let languageDetected: SupportedLanguage?
     let latencyMs: Int
     let confidence: Float
@@ -11,8 +13,15 @@ struct TranscriptionResult: Sendable {
     let engineID: String
     let timestamp: Date
 
+    /// 사용자에게 전달할 텍스트 (normalizedText 우선)
+    var text: String {
+        normalizedText.isEmpty ? rawText : normalizedText
+    }
+
     init(
-        text: String,
+        rawText: String,
+        normalizedText: String = "",
+        appliedRules: [NormalizationRule] = [],
         languageDetected: SupportedLanguage? = nil,
         latencyMs: Int,
         confidence: Float,
@@ -20,7 +29,9 @@ struct TranscriptionResult: Sendable {
         engineID: String,
         timestamp: Date = Date()
     ) {
-        self.text = text
+        self.rawText = rawText
+        self.normalizedText = normalizedText
+        self.appliedRules = appliedRules
         self.languageDetected = languageDetected
         self.latencyMs = latencyMs
         self.confidence = confidence

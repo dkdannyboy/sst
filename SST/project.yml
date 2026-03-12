@@ -11,6 +11,10 @@ settings:
     SWIFT_VERSION: "5.9"
     MACOSX_DEPLOYMENT_TARGET: "14.0"
 
+packages:
+  whisper-spm:
+    path: LocalPackages/whisper.spm
+
 targets:
   SST:
     type: application
@@ -19,6 +23,9 @@ targets:
       - path: SST
         excludes:
           - "**/.DS_Store"
+    dependencies:
+      - package: whisper-spm
+        product: whisper
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.sst.app

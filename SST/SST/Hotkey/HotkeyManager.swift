@@ -13,9 +13,9 @@ final class HotkeyManager {
     private var localMonitor: Any?
     private var onHotkeyPressed: (() -> Void)?
 
-    // Control + Option + Space
-    private static let requiredModifiers: NSEvent.ModifierFlags = [.control, .option]
-    private static let keyCode: UInt16 = 49 // Space
+    // Command + Option + S
+    private nonisolated(unsafe) static let requiredModifiers: NSEvent.ModifierFlags = [.command, .option]
+    private nonisolated(unsafe) static let keyCode: UInt16 = 1 // S
 
     nonisolated deinit {
         // Note: unregister() is called from teardown() before dealloc
@@ -62,7 +62,7 @@ final class HotkeyManager {
         }
 
         if globalMonitor != nil {
-            logger.info("[Hotkey] registered: Control + Option + Space (NSEvent monitor)")
+            logger.info("[Hotkey] registered: Command + Option + S (NSEvent monitor)")
             return true
         } else {
             logger.error("[Hotkey] failed to install global event monitor")
@@ -96,7 +96,7 @@ final class HotkeyManager {
         let flags = event.modifierFlags.intersection(.deviceIndependentFlagsMask)
         guard flags == Self.requiredModifiers else { return }
 
-        logger.info("[Hotkey] Control + Option + Space detected")
+        logger.info("[Hotkey] Command + Option + S detected")
 
         Task { @MainActor [weak self] in
             self?.onHotkeyPressed?()

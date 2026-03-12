@@ -11,40 +11,55 @@ struct MenuBarView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            // Header: Status indicator + state text
+            // 상태 헤더
             headerSection
 
             Divider()
 
-            // Recording duration (when recording)
+            // 녹음 중
             if viewModel.isRecording {
                 recordingSection
             }
 
-            // Processing indicator
-            if viewModel.isProcessing {
-                processingSection
+            // 전사 중
+            if viewModel.isTranscribing {
+                transcribingSection
             }
 
-            // Last result
+            // 성공 피드백
+            if viewModel.isSuccess {
+                successSection
+            }
+
+            // 마지막 결과
             if let result = viewModel.truncatedResult {
                 resultSection(result)
             }
 
-            // Error message
+            // 에러 메시지
             if let error = viewModel.errorMessage {
                 errorSection(error)
             }
 
             Divider()
 
-            // Language toggle
+            // 모델 없음 경고
+            if viewModel.modelMissing {
+                modelMissingSection
+            }
+
+            // 모델 정보
+            modelInfoSection
+
+            Divider()
+
+            // 언어 선택
             languageSection
 
             Divider()
 
-            // Recording control button (fallback when hotkey unavailable)
-            if !viewModel.isRecording && !viewModel.isProcessing {
+            // 녹음 버튼
+            if !viewModel.isRecording && !viewModel.isTranscribing {
                 Button(action: viewModel.toggleRecording) {
                     HStack {
                         Image(systemName: "mic.fill")
@@ -53,9 +68,9 @@ struct MenuBarView: View {
                 }
             }
 
-            // Hotkey hint
+            // 단축키 표시
             if viewModel.hotkeyAvailable {
-                Text("Control + Option + Space")
+                Text("Command + Option + S")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
             } else {
@@ -64,7 +79,7 @@ struct MenuBarView: View {
                     .foregroundStyle(.orange)
             }
 
-            // Quit button
+            // 종료
             Button(action: viewModel.quitApp) {
                 HStack {
                     Text("종료")
@@ -80,7 +95,7 @@ struct MenuBarView: View {
         .frame(width: 280)
     }
 
-    // MARK: - Sections
+    // MARK: - 상태 헤더
 
     private var headerSection: some View {
         HStack(spacing: 8) {
@@ -106,6 +121,8 @@ struct MenuBarView: View {
         }
     }
 
+    // MARK: - 녹음 중
+
     private var recordingSection: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
@@ -127,7 +144,6 @@ struct MenuBarView: View {
                 .controlSize(.small)
             }
 
-            // Audio level indicator
             GeometryReader { geometry in
                 RoundedRectangle(cornerRadius: 2)
                     .fill(.red.opacity(0.3))
@@ -138,15 +154,32 @@ struct MenuBarView: View {
         }
     }
 
-    private var processingSection: some View {
+    // MARK: - 전사 중
+
+    private var transcribingSection: some View {
         HStack(spacing: 8) {
             ProgressView()
                 .controlSize(.small)
-            Text("전사 처리 중...")
+            Text("전사 중...")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         }
     }
+
+    // MARK: - 성공 피드백
+
+    private var successSection: some View {
+        HStack(spacing: 6) {
+            Image(systemName: "checkmark.circle.fill")
+                .foregroundStyle(.green)
+                .font(.caption)
+            Text("클립보드에 복사됨")
+                .font(.caption)
+                .foregroundStyle(.green)
+        }
+    }
+
+    // MARK: - 마지막 결과
 
     private func resultSection(_ result: String) -> some View {
         VStack(alignment: .leading, spacing: 4) {
@@ -173,6 +206,8 @@ struct MenuBarView: View {
         .background(.quaternary.opacity(0.5))
         .clipShape(RoundedRectangle(cornerRadius: 6))
     }
+
+    // MARK: - 에러
 
     private func errorSection(_ error: String) -> some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -214,6 +249,82 @@ struct MenuBarView: View {
         .background(.orange.opacity(0.1))
         .clipShape(RoundedRectangle(cornerRadius: 6))
     }
+
+    // MARK: - 모델 없음
+
+    private var modelMissingSection: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 6) {
+                Image(systemName: "exclamationmark.triangle.fill")
+                    .foregroundStyle(.yellow)
+                    .font(.caption)
+                Text("모델이 없습니다")
+                    .font(.caption)
+                    .foregroundStyle(.yellow)
+            }
+            Text("Mock 모드로 동작 중입니다. 모델을 다운로드하거나 직접 선택하세요.")
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .lineLimit(2)
+
+            HStack(spacing: 8) {
+                Button("다운로드 (Base, 141MB)") {
+                    viewModel.downloadModel()
+                }
+                .font(.caption)
+                .buttonStyle(.borderless)
+
+                Button("파일 선택...") {
+                    viewModel.selectModelFile()
+                }
+                .font(.caption)
+                .buttonStyle(.borderless)
+            }
+        }
+        .padding(8)
+        .background(.yellow.opacity(0.1))
+        .clipShape(RoundedRectangle(cornerRadius: 6))
+    }
+
+    // MARK: - 모델 정보
+
+    private var modelInfoSection: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack {
+                Text("모델")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                Spacer()
+                if let name = viewModel.currentModelName {
+                    Text(name)
+                        .font(.caption)
+                } else {
+                    Text("없음")
+                        .font(.caption)
+                        .foregroundStyle(.orange)
+                }
+            }
+
+            if let path = viewModel.currentModelPath {
+                Text(path)
+                    .font(.caption2)
+                    .foregroundStyle(.tertiary)
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+            }
+
+            if !viewModel.modelMissing {
+                Button("모델 다시 선택...") {
+                    viewModel.selectModelFile()
+                }
+                .font(.caption2)
+                .buttonStyle(.borderless)
+                .foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    // MARK: - 언어 선택
 
     private var languageSection: some View {
         HStack {

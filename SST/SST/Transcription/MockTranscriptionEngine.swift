@@ -49,7 +49,7 @@ final class MockTranscriptionEngine: TranscriptionEngine, @unchecked Sendable {
         }
 
         return TranscriptionResult(
-            text: text,
+            rawText: text,
             languageDetected: language,
             latencyMs: 500,
             confidence: 1.0,

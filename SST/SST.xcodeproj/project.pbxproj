@@ -10,14 +10,18 @@
 		02F73F9F9A483F78DB30FC92 /* TranscriptionEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF3F2F99A8E8BAEB2B0FD564 /* TranscriptionEngine.swift */; };
 		06FEC5904F7DE40186C1E7AE /* SSTApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E6ED9FA43604981A9C2688B /* SSTApp.swift */; };
 		0E0D0CB21A6B37BFFA2B592F /* ClipboardOutputHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78F9C727A89D7B62211EB010 /* ClipboardOutputHandler.swift */; };
+		186D04EDE235889A622918AE /* TextPostProcessor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42E2D7389952249DDF3B63A4 /* TextPostProcessor.swift */; };
 		3AD952793F48E5F7058135C6 /* HotkeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5184EFE3A71DA4F9B0E80EA7 /* HotkeyManager.swift */; };
+		54AF74F70FF902816DC17252 /* whisper in Frameworks */ = {isa = PBXBuildFile; productRef = 92DF37975EA00962F188DDBE /* whisper */; };
 		790EC64996414B35E43C27B0 /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9826A3B4529C2CAA880704B8 /* MenuBarView.swift */; };
 		80B5001614A7BFDAB17387D0 /* AudioRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B1127610322B3F091011943 /* AudioRecorder.swift */; };
+		830677FAAC8AB21BF70C0297 /* WhisperTranscriptionEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1318851E73432006C217DCD /* WhisperTranscriptionEngine.swift */; };
 		8EA837565049AF3C1353573A /* TranscriptionResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 326536C6D7C7FA1012267A3D /* TranscriptionResult.swift */; };
 		A1266968311486491C18E5ED /* AppError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AB5E6BE41D69E77E4F26C76 /* AppError.swift */; };
 		C604C58F9792FE015EE28C49 /* PermissionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D2BBD1F1CC34F3579763689 /* PermissionManager.swift */; };
 		CA9479DD22420DFAA6E2A672 /* OutputHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E43DCD1EE6520EF6FEE9DAF /* OutputHandler.swift */; };
 		D061668B47253BEFBF7D6150 /* OutputResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = AED8BB49C22CC5E4E6A50D6D /* OutputResult.swift */; };
+		E5BBA115CC3FBEEFC77D9E94 /* ModelManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4D9B70904968A191B1C218B /* ModelManager.swift */; };
 		E8184C02E0E3142E0BC84984 /* Types.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33ABD266E53689E4B6E5C361 /* Types.swift */; };
 		EAB68C0CDDF0066604D4C4A5 /* MockTranscriptionEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22FB2E302579911B8592CBD0 /* MockTranscriptionEngine.swift */; };
 		EEAD0B82CEC312B56BA3935D /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42D76B2C6E22519C618976B7 /* AppState.swift */; };
@@ -28,6 +32,7 @@
 /* Begin PBXFileReference section */
 		0AB5E6BE41D69E77E4F26C76 /* AppError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppError.swift; sourceTree = "<group>"; };
 		0B1127610322B3F091011943 /* AudioRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioRecorder.swift; sourceTree = "<group>"; };
+		0B17B1A605B08FC637D53F24 /* whisper.spm */ = {isa = PBXFileReference; lastKnownFileType = folder; name = whisper.spm; path = LocalPackages/whisper.spm; sourceTree = SOURCE_ROOT; };
 		0DFA7C7EF0F7DDDCCFEF40B3 /* SST.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SST.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		0E43DCD1EE6520EF6FEE9DAF /* OutputHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutputHandler.swift; sourceTree = "<group>"; };
 		22FB2E302579911B8592CBD0 /* MockTranscriptionEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockTranscriptionEngine.swift; sourceTree = "<group>"; };
@@ -36,21 +41,36 @@
 		33ABD266E53689E4B6E5C361 /* Types.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Types.swift; sourceTree = "<group>"; };
 		3E6ED9FA43604981A9C2688B /* SSTApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSTApp.swift; sourceTree = "<group>"; };
 		42D76B2C6E22519C618976B7 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		42E2D7389952249DDF3B63A4 /* TextPostProcessor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextPostProcessor.swift; sourceTree = "<group>"; };
 		5184EFE3A71DA4F9B0E80EA7 /* HotkeyManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeyManager.swift; sourceTree = "<group>"; };
 		6D2BBD1F1CC34F3579763689 /* PermissionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionManager.swift; sourceTree = "<group>"; };
 		6FA9EECA02CA70F7B7FD87E0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		753509BD0CF382DA590464EA /* SST.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SST.entitlements; sourceTree = "<group>"; };
 		78F9C727A89D7B62211EB010 /* ClipboardOutputHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardOutputHandler.swift; sourceTree = "<group>"; };
 		9826A3B4529C2CAA880704B8 /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
+		A1318851E73432006C217DCD /* WhisperTranscriptionEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhisperTranscriptionEngine.swift; sourceTree = "<group>"; };
 		AED8BB49C22CC5E4E6A50D6D /* OutputResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutputResult.swift; sourceTree = "<group>"; };
 		BE7B5A9F306265C8E5C60CC8 /* StatusViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusViewModel.swift; sourceTree = "<group>"; };
+		D4D9B70904968A191B1C218B /* ModelManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelManager.swift; sourceTree = "<group>"; };
 		FF3F2F99A8E8BAEB2B0FD564 /* TranscriptionEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranscriptionEngine.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		65CB74E450C90A4DA066C978 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				54AF74F70FF902816DC17252 /* whisper in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		044691378E344C0543FAA2F3 = {
 			isa = PBXGroup;
 			children = (
+				AAF7EAAA7DA52CDB64B2D510 /* Packages */,
 				FA2C36CA9F307C1E7F77A147 /* SST */,
 				2F931F986C56D52EE12BA2C1 /* Products */,
 			);
@@ -106,6 +126,14 @@
 			path = UI;
 			sourceTree = "<group>";
 		};
+		6C01881E09B7C3344131839D /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				D4D9B70904968A191B1C218B /* ModelManager.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
 		88F5B6A75D206402B241EAF8 /* Core */ = {
 			isa = PBXGroup;
 			children = (
@@ -114,6 +142,14 @@
 				33ABD266E53689E4B6E5C361 /* Types.swift */,
 			);
 			path = Core;
+			sourceTree = "<group>";
+		};
+		AAF7EAAA7DA52CDB64B2D510 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				0B17B1A605B08FC637D53F24 /* whisper.spm */,
+			);
+			name = Packages;
 			sourceTree = "<group>";
 		};
 		C60340D0DA0C7BF58CF9F960 /* Audio */ = {
@@ -128,8 +164,10 @@
 			isa = PBXGroup;
 			children = (
 				22FB2E302579911B8592CBD0 /* MockTranscriptionEngine.swift */,
+				42E2D7389952249DDF3B63A4 /* TextPostProcessor.swift */,
 				FF3F2F99A8E8BAEB2B0FD564 /* TranscriptionEngine.swift */,
 				326536C6D7C7FA1012267A3D /* TranscriptionResult.swift */,
+				A1318851E73432006C217DCD /* WhisperTranscriptionEngine.swift */,
 			);
 			path = Transcription;
 			sourceTree = "<group>";
@@ -152,6 +190,7 @@
 				C60340D0DA0C7BF58CF9F960 /* Audio */,
 				88F5B6A75D206402B241EAF8 /* Core */,
 				35FAD3DDAF9DE826175C821B /* Hotkey */,
+				6C01881E09B7C3344131839D /* Model */,
 				E4905ADFF026B35EDE0E4789 /* Output */,
 				0F96182496BC05F6997F7405 /* Permissions */,
 				220B67DEAC866A557F1792F9 /* Resources */,
@@ -169,6 +208,7 @@
 			buildConfigurationList = 393C55EF0D2B88E2310C9CC1 /* Build configuration list for PBXNativeTarget "SST" */;
 			buildPhases = (
 				82B517C35CACB801A457DE46 /* Sources */,
+				65CB74E450C90A4DA066C978 /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -176,6 +216,7 @@
 			);
 			name = SST;
 			packageProductDependencies = (
+				92DF37975EA00962F188DDBE /* whisper */,
 			);
 			productName = SST;
 			productReference = 0DFA7C7EF0F7DDDCCFEF40B3 /* SST.app */;
@@ -201,6 +242,9 @@
 			);
 			mainGroup = 044691378E344C0543FAA2F3;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				481A9EFFBDFA1A8698DB2C2F /* XCLocalSwiftPackageReference "LocalPackages/whisper.spm" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 2F931F986C56D52EE12BA2C1 /* Products */;
 			projectDirPath = "";
@@ -224,14 +268,17 @@
 				3AD952793F48E5F7058135C6 /* HotkeyManager.swift in Sources */,
 				790EC64996414B35E43C27B0 /* MenuBarView.swift in Sources */,
 				EAB68C0CDDF0066604D4C4A5 /* MockTranscriptionEngine.swift in Sources */,
+				E5BBA115CC3FBEEFC77D9E94 /* ModelManager.swift in Sources */,
 				CA9479DD22420DFAA6E2A672 /* OutputHandler.swift in Sources */,
 				D061668B47253BEFBF7D6150 /* OutputResult.swift in Sources */,
 				C604C58F9792FE015EE28C49 /* PermissionManager.swift in Sources */,
 				06FEC5904F7DE40186C1E7AE /* SSTApp.swift in Sources */,
 				F481D890C9CC88626F9FCE84 /* StatusViewModel.swift in Sources */,
+				186D04EDE235889A622918AE /* TextPostProcessor.swift in Sources */,
 				02F73F9F9A483F78DB30FC92 /* TranscriptionEngine.swift in Sources */,
 				8EA837565049AF3C1353573A /* TranscriptionResult.swift in Sources */,
 				E8184C02E0E3142E0BC84984 /* Types.swift in Sources */,
+				830677FAAC8AB21BF70C0297 /* WhisperTranscriptionEngine.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -417,6 +464,20 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		481A9EFFBDFA1A8698DB2C2F /* XCLocalSwiftPackageReference "LocalPackages/whisper.spm" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = LocalPackages/whisper.spm;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		92DF37975EA00962F188DDBE /* whisper */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = whisper;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = B8E9ADFE4C04BE6138C37368 /* Project object */;
 }
